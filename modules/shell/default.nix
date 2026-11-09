@@ -12,6 +12,6 @@
     ./zsh.nix
   ];
   home.packages = with pkgs; [
-    skim fd perl
+    skim fd perl yt-dlp
   ];
 }

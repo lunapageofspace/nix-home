@@ -9,6 +9,9 @@
         pictures = "${config.home.homeDirectory}/Pictures";
         videos = "${config.home.homeDirectory}/Videos";
         music = "${config.home.homeDirectory}/Music";
+        publicShare = null;
+        templates = null;
+        projects = null;
     };
     home.sessionPath = [
         "${config.home.homeDirectory}/.local/bin"
