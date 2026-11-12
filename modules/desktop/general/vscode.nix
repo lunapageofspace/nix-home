@@ -5,7 +5,6 @@
             enableUpdateCheck = false; # It is annoying
             userSettings = {
                 "chat.disableAIFeatures" = true;
-                "cSpell.enabled" = false;
                 "dotfiles.repository" = "https://github.com/TkPegatron/dotfiles.git";
                 "dotfiles.installCommand" = "install.sh";
                 "editor.renderWhitespace" = "all";
@@ -15,20 +14,38 @@
                 "workbench.iconTheme" = "catppuccin-mocha";
                 "git.confirmSync" = false;
                 "terminal.integrated.enableMultiLinePasteWarning" = false;
+                "cSpell.enabled" = false;
+                "cSpell.dictionaryDefinitions" = [
+                    {
+                        "name" = "user-words";
+                        "path" = "${config.xdg.configHome}/cspell-dictionary.txt";
+                        "addWords" = true;
+                    }
+                ];
+                "cSpell.dictionaries" = [
+                    "user-words"
+                ];
             };
+            keybindings = [
+                {
+                    "key" = "ctrl+shift+v";
+                    "command" = "-markdown.togglePreview";
+                }
+            ];
             extensions = with pkgs.vscode-extensions; [
                 bbenoist.nix
-                aaron-bond.better-comments
+                zxwy9.evenbettercomments
                 oderwat.indent-rainbow
                 catppuccin.catppuccin-vsc
                 catppuccin.catppuccin-vsc-icons
                 davidanson.vscode-markdownlint
                 bierner.markdown-checkbox
                 bierner.markdown-emoji
-                # Need to ovveride the version for at least remote-containers
-                #ms-vscode-remote.remote-ssh
-                #ms-vscode-remote.remote-containers
+                ms-vscode-remote.remote-ssh
             ];
         };
+    };
+    xdg.configFile = {
+        "cspell-dictionary.txt".text = builtins.readFile ./config/cspell-dictionary.txt;
     };
 }
