@@ -42,9 +42,15 @@ in {
 
         completionInit = "autoload -U compinit && compinit -u";
         initContent = lib.mkMerge [
-             (lib.mkOrder 1000 (builtins.readFile ./config/zshrc_1000 ))
-             (lib.mkOrder 1500 (builtins.readFile ./config/zshrc_1500 ))
+            (lib.mkOrder 1000 (builtins.readFile ./config/zshrc_1000 ))
+            (lib.mkOrder 1500 (builtins.readFile ./config/zshrc_1500 ))
         ];
+
+        siteFunctions = {
+            mkcd = ''
+                mkdir --parents "$1" && cd "$1"
+            '';
+        };
 
         shellAliases = generalAliases // sudoAliases;
 
