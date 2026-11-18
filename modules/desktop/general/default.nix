@@ -25,6 +25,7 @@
     imports = []
         ++ lib.optionals ((extra.fullDesktop or false) == true) [
             ./discord.nix
+            ./media.nix
             ./vivaldi.nix
             ./vscode.nix
         ]
