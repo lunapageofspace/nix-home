@@ -5,8 +5,6 @@
             enableUpdateCheck = false; # It is annoying
             userSettings = {
                 "chat.disableAIFeatures" = true;
-                "dotfiles.repository" = "https://github.com/TkPegatron/dotfiles.git";
-                "dotfiles.installCommand" = "install.sh";
                 "editor.renderWhitespace" = "all";
                 "editor.fontFamily" = "'CaskaydiaCove Nerd Font Mono','Droid Sans Mono', 'monospace', monospace";
                 "editor.fontLigatures" = true;
@@ -34,7 +32,6 @@
             ];
             extensions = with pkgs.vscode-extensions; [
                 bbenoist.nix
-                zxwy9.evenbettercomments
                 oderwat.indent-rainbow
                 catppuccin.catppuccin-vsc
                 catppuccin.catppuccin-vsc-icons
