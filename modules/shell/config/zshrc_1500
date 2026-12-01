@@ -1,4 +1,3 @@
-
 # --{ Dynamically load shell completions provided by nix dev shells } ----------------------- #
 
 typeset -ga _base_fpath=($fpath)
@@ -22,3 +21,18 @@ _nix_devshell_completions() {
 
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _nix_devshell_completions
+
+# --{ Keep command history in project context } ---------------------------------------------- #
+
+_direnv_zsh_history() {
+  if [[ -n "$DIRENV_DIR" ]]; then
+    # Push current history stack and load project-local history
+    fc -p "${DIRENV_DIR#-}/.zsh_history" 10000 10000
+  else
+    # Pop back to the previous (global) history file
+    fc -P
+  fi
+}
+
+autoload -Uz add-zsh-hook
+add-zsh-hook chpwd _direnv_zsh_history
