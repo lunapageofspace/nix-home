@@ -3,6 +3,7 @@
         enable = true;
         profiles.default = {
             enableUpdateCheck = false; # It is annoying
+            mutableUserSettings = true;
             userSettings = {
                 "chat.disableAIFeatures" = true;
                 "editor.renderWhitespace" = "all";
