@@ -11,9 +11,11 @@
     };
     services.mpd-mpris = {
         enable = true;
-        mpd = {
-            host = "127.0.0.1";
-            port = 6600;
+        settings = {
+            mpd = {
+                host = "127.0.0.1";
+                port = 6600;
+            };
         };
     };
     home.packages = with pkgs; [
