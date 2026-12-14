@@ -2,6 +2,9 @@
     programs.gpg = {
         enable = true;
         homedir = "${config.xdg.configHome}/gnupg";
+        scdaemonSettings = {
+            disable-ccid = true;
+        };
         settings = {
             "default-recipient-self" = true;
             #default-key XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
