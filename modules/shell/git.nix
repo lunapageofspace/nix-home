@@ -9,10 +9,10 @@
             core.excludesfile = "$NIXOS_CONFIG_DIR/scripts/gitignore";
         };
     };
-    home.packages = with pkgs; [
-        git-filter-repo
-        git-xet
-        gitui
+    home.packages = [
+        pkgs.git-filter-repo
+        pkgs.git-xet
+        pkgs.gitui
     ]
-    ++ lib.optional (pkgs.stdenv.hostPlatform.system != "aarch64-linux") git-annex;
+    ++ lib.optional (!pkgs.stdenv.hostPlatform.isAarch64) git-annex;
 }
