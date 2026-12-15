@@ -42,8 +42,7 @@ in {
                 TCPKeepAlive = "yes";
                 PKCS11Provider = "${pkgs.yubico-piv-tool}/lib/libykcs11.so";
             };
-            "hecate.zynthovian.xyz" = { ForwardAgent = true; };
-            "apollon.zynthovian.xyz" = { ForwardAgent = true; };
+            "*.zynthovian.xyz" = { ForwardAgent = true; };
         };
     };
     home.packages = [ pkgs.yubico-piv-tool ];
