@@ -11,8 +11,8 @@
     };
     home.packages = with pkgs; [
         git-filter-repo
-        git-annex
         git-xet
         gitui
-    ];
+    ]
+    ++ lib.optional (pkgs.stdenv.hostPlatform.system != "aarch64-linux") git-annex;
 }
