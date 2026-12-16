@@ -12,9 +12,16 @@ in {
         { _args = [ "" "preferred" "auto" 1 ]; }
       ];
       # Launch Kodi on session start
-      exec_once = [
-        "${pkgs.kodi-wayland}/bin/kodi"
-      ];
+        on = {
+          _args = [
+            "hyprland.start"
+            (lib.generators.mkLuaInline ''
+              function()
+                hl.exec_cmd("${kodi}/bin/kodi")
+              end
+            '')
+          ];
+        };
       # Default fullscreen, borderless, pinned to workspace 1
       window_rule = [
         { _args = [ { match = { class = "^kodi$"; }; fullscreen = true; } ]; }
