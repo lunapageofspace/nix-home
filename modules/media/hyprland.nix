@@ -17,7 +17,7 @@ in {
             "hyprland.start"
             (lib.generators.mkLuaInline ''
               function()
-                hl.exec_cmd("${kodi}/bin/kodi")
+                hl.exec_cmd("${pkgs.kodi-wayland}/bin/kodi")
               end
             '')
           ];
