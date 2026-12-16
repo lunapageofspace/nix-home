@@ -17,7 +17,9 @@ in {
             "hyprland.start"
             (lib.generators.mkLuaInline ''
               function()
+                hl.exec_cmd("systemctl --user start hyprpolkitagent")
                 hl.exec_cmd("${pkgs.kodi-wayland}/bin/kodi")
+                hl.exec_cmd("hyprpaper")
               end
             '')
           ];
@@ -29,6 +31,7 @@ in {
         { _args = [ { match = { class = "^kodi$"; }; workspace = 1; } ]; }
       ];
       bind = (
+        # TODO: set background image
         # Workspace focus: mainMod + 1..9
         map (n: {
           _args = [
@@ -48,6 +51,9 @@ in {
           { _args = [ "${mainMod} + Return" (mkDsp "hl.dsp.exec_cmd(\"${terminal}\")") ]; }
           { _args = [ "${mainMod} + T"      (mkDsp "hl.dsp.exec_cmd(\"${terminal}\")") ]; }
         ]
+        # TODO: Open application launcher
+        # TODO: Open web browser
+        # TODO: Open file manager
         # Close focused window
         ++ [ { _args = [ "${mainMod} + Q" (mkDsp "hl.dsp.window.close()") ]; } ]
         # Reload Hyprland config
