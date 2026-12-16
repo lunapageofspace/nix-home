@@ -9,7 +9,7 @@ in {
     configType = "lua";
     settings = {
       monitor = [
-        { _args = [ "" "preferred" "auto" 1 ]; }
+        { _args = [ { output = ""; mode = "preferred"; position = "auto"; scale = 1; } ]; }
       ];
       # Launch Kodi on session start
         on = {
