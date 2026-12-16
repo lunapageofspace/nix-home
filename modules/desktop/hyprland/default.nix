@@ -6,12 +6,12 @@
 in {
     imports = [
         ./hyprland.nix
+        ./kitty.nix
         ./fonts.nix
         ./gtk.nix
         ./qt.nix
         ./cursor.nix
     ];
-    home.packages = with pkgs; [ kitty ];
     #xdg.configFile = (builtins.mapAttrs ( name: subpath: {
     #    source = ./config/${subpath};
     #    recursive = true;
