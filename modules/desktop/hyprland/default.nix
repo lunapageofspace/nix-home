@@ -12,8 +12,8 @@ in {
         ./cursor.nix
     ];
     home.packages = with pkgs; [ kitty ];
-    xdg.configFile = (builtins.mapAttrs ( name: subpath: {
-        source = ./config/${subpath};
-        recursive = true;
-    }) configs );
+    #xdg.configFile = (builtins.mapAttrs ( name: subpath: {
+    #    source = ./config/${subpath};
+    #    recursive = true;
+    #}) configs );
 }

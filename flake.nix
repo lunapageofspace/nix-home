@@ -22,6 +22,7 @@
 
         userModules = {
             elliana = { ... }: { imports = [ ./modules/elliana ]; };
+            media   = { ... }: { imports = [ ./modules/media ]; };
         };
 
         mkShellHome = {
@@ -53,8 +54,10 @@
             default = baseModule;
         } // userModules;
         homeConfigurations = nixpkgs.lib.genAttrs 
-            [ "elliana" "ellianap" "ellianapadmin" ] 
+            [ "elliana" "ellianap" "ellianapadmin" ]
             (username: mkShellHome { inherit username; modules = [ userModules.elliana ]; })
+            [ "media" ]
+            (username: mkShellHome { inherit username; modules = [ userModules.media ]; })
             // {
                 default = let
                     user = builtins.getEnv "USER";

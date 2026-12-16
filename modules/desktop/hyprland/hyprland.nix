@@ -6,7 +6,7 @@
 }: {
     wayland.windowManager.hyprland = {
         enable = true;
-        systemd.enable = false;
+        systemd.enable = true;
         package = pkgs-unstable.hyprland;
     };
     home.packages = [
