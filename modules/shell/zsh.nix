@@ -1,14 +1,5 @@
 { config, lib, pkgs, ... }:
 let
-    sudoAlias = "sudo env PATH=$PATH "; # Preserve PATH and aliases
-    sudoAliases = {
-        sodu  = sudoAlias;
-        sodo  = sudoAlias;
-        sdoo  = sudoAlias;
-        sudu  = sudoAlias;
-        sduo  = sudoAlias;
-        sudo  = sudoAlias;
-    };
     generalAliases = {
         llo   = "${pkgs.lsd}/bin/lsd --long --permission octal";   # Show octal permissions
         cat   = "bat -Pp";                                  # Use bat instead of cat
@@ -52,7 +43,7 @@ in {
             '';
         };
 
-        shellAliases = generalAliases // sudoAliases;
+        shellAliases = generalAliases;
 
         plugins = [
             {
