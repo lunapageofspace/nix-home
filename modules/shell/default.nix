@@ -13,5 +13,6 @@
   ];
   home.packages = with pkgs; [
     skim fd perl yt-dlp file
+    mergerfs-tools mergerfs
   ];
 }
