@@ -53,12 +53,18 @@
         homeModules = {
             default = baseModule;
         } // userModules;
-        homeConfigurations = nixpkgs.lib.genAttrs 
-            [ "elliana" "ellianap" "ellianapadmin" ]
-            (username: mkShellHome { inherit username; modules = [ userModules.elliana ]; })
-            [ "media" ]
-            (username: mkShellHome { inherit username; modules = [ userModules.media ]; })
-            // {
+        homeConfigurations = 
+            ( nixpkgs.lib.genAttrs
+                [ "elliana" "ellianap" "ellianapadmin" ]
+                (username: mkShellHome { inherit username; modules = [ userModules.elliana ]; })
+            )
+            //
+            ( nixpkgs.lib.genAttrs
+                [ "media" ]
+                (username: mkShellHome { inherit username; modules = [ userModules.media ]; })
+            )
+            //
+            {
                 default = let
                     user = builtins.getEnv "USER";
                     home = builtins.getEnv "HOME";
