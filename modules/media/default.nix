@@ -1,4 +1,4 @@
-{ inputs, lib, pkgs, user, ... }: {
+{ lib, pkgs, user, ... }: {
     imports = [
         ./plasma.nix
         ./shortcuts.nix

@@ -20,6 +20,7 @@
             programs.home-manager.enable = true;
             imports = [
                 inputs.nix-flatpak.homeManagerModules.nix-flatpak
+                inputs.plasma-manager.homeModules.plasma-manager
                 ./modules/shell
                 ./modules/desktop
             ];

@@ -1,5 +1,4 @@
-{ pkgs, inputs, ... }: {
-    imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
+{ pkgs, ... }: {
     home.packages = [
         pkgs.tela-icon-theme
     ];
