@@ -1,6 +1,6 @@
 { lib, pkgs, user, ... }: {
     imports = [
-        #./hyprland.nix
+        ./shortcuts.nix
         ./steam.nix
         ./vnc.nix
     ];
